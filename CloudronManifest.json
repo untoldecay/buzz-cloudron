@@ -1,0 +1,22 @@
+{
+  "id": "com.example.buzzrelay",
+  "title": "Buzz Relay",
+  "author": "Buzz Cloudron Package",
+  "description": "Self-hosted Buzz relay \u2014 a Nostr-based team messaging relay. Bundles the relay, PostgreSQL 17 and MinIO in one container; Redis comes from the Cloudron addon. One relay is one community, keyed to this app's domain.",
+  "tagline": "Self-hosted Buzz messaging relay",
+  "version": "1.0.0",
+  "healthCheckPath": "/_liveness",
+  "httpPort": 3000,
+  "memoryLimit": 2147483648,
+  "addons": {
+    "localstorage": {},
+    "redis": {}
+  },
+  "persistentDirs": [
+    "/app/pgdata"
+  ],
+  "backupCommand": "/app/code/bin/backup.sh",
+  "minBoxVersion": "9.1.0",
+  "manifestVersion": 2,
+  "postInstallMessage": "Buzz relay installed.\n\nSet your owner pubkey before use:\n\n    cloudron env set -a <app> RELAY_OWNER_PUBKEY=<your 64-char hex pubkey>\n    cloudron restart -a <app>\n\nThe relay refuses to start without it \u2014 a closed relay with no owner would admit nobody.\n\nThen connect a Buzz client to this app's URL using `wss://`. This relay is its own community, keyed to this domain: changing the domain later creates a fresh empty community."
+}
